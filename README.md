@@ -1,3 +1,21 @@
+# Projet Final POO2
+Créé par Loïk Constant, 2537052
+
+## Description
+
+Ce projet est un jeu dont le but est de survivre le plus longtemps possible. 
+
+Des enemies aléatoires vont apparaitre après chaque intervalle de temps. La vitesse d'apparition des enemies augmente avec le temps. Il est possible de sélectionner la difficulté avant de commencer une partie, ce qui va changer les stats des différents types d'ennemies.
+
+Le joueur tire des projectiles vers la droite automatiquement, ce qui lui permet de tuer les ennemies et survivre plus longtemps. Le joueur peut prendre des dégâts trois fois avant de mourir.
+
+## Démarrage
+Pour démarer l'application, ouvrir le dossier du projet dans le terminal et taper la commande suivante :
+```terminaloutput
+python main.py
+```
+
+## Diagramme de classes PlantUML
 ```plantuml
 @startuml
 skinparam classAttributeIconSize 0
