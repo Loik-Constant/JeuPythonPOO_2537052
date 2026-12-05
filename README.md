@@ -8,106 +8,139 @@ class GameElement {
     + y : float
     + size : int
     + image_file : str
-    + screen_width : int
-    + screen_height : int
     + limits : tuple[int, int]
-    + image : pygame.Surface
-    + rect : pygame.Rect
     + draw(surface: pygame.Surface) : void
     + is_touching(other: GameElement) : bool
     + restrict_to_screen(restrict_x : bool, restrict_y : bool) : void
     + destroy_offscreen() : void
+    + load_png() : tuple[Surface, Rect]
 }
 
 class Player {
-    + counter : int
+    + speed : int
     + fire_interval : int
-    + speed : float
+    + health : int
+    + invincibility_duration : int
     + update() : void
     + get_projectiles() : list[Projectile]
+    + take_damage() : void
+    + is_dead() : bool 
 }
 
 abstract class Enemy {
     + health : int
     + take_damage() : void
-    {abstract} + copy()
+    + is_dead() : bool
+    {abstract} + copy() : Enemy
     {abstract} + update() : void
-    {abstract} + get_projectiles() : list[Projectile]
-    {abstract} + get_death_projectiles() : list[Projectile]   
+    + get_projectiles() : list[Projectile]
+    + get_death_projectiles() : list[Projectile]  
 }
 
 class Charger {
     + speed : int
+    + projectile_amount : int
+    + projectile_spread
 }
 
 class Bouncer {
     + speed : int
     + angle_deviation : int
-    + initial_angle : int
-    + vx : float
-    + vy : float
     + rotation_interval : int
-    + counter : int
 }
 
 class Shooter {
     + speed : int
-    + direction : int
     + fire_interval : int
-    + counter : int
     + min_distance : int
     + max_distance : int
-    + end_point : int
 }
 
 class Exploder {
     + speed : int
-    + initial_direction : int
+    + wave_length : int
+    + wave_height : int
     + projectile_amount : int
-    + shake_intensity : int
-    + counter : int
 }
 
 class Projectile {
+    + speed : int
+    + angle : int
     + damage : int
-    + vx : float
-    + vy : float
-    + update() : void
-}
-
-class Powerup {
     + update() : void
 }
 
 class Game {
-    + WIDTH : int
-    + HEIGHT: int
-    + FPS : int
-    + window: Surface
-    + clock: Clock
-    + player : Joueur
-    + player_projectiles : pygame.sprite.Group
-    + enemies : pygame.sprite.Group
-    + enemy_projectiles : pygame.sprite.Group
-    + is_running : bool
-    + game_over : bool
+    + BACKGROUND_COLOR : tuple[int, int, int]
+    + TEXT_COLOR : tuple[int, int, int]
+    + GAMEOVER_COLOR : tuple[int,int, int]
+    + PLAYER_HEALTH : int
+    + MAX_ENEMY_INTERVAL : int
+    + MIN_ENEMY_INTERVAL : int
+    + SPAWN_INCREASE_INTERVAL : int
+    + HI_SCORE_FILE : str
+    + DIFFICULTY_LIST : list[Difficulty]
+    + width : int
+    + height: int
+    + fps : int
     + handle_events() : void
     + update() : void
+    + update_game() : void
+    + update_level_select() : void
+    + update_game_over() : void
+    + reset_game_state() : void
     + draw() : void
     + draw_game_over() : void
-    + start() : void
+    + draw_ui() : void
+    + draw_level_select() : void
+    + draw_game_over() : void
+    + save_hi_scores() : void
+    + load_hi_scores() : void
+    + begin() : void
+}
+
+class Button {
+    + x : int
+    + y : int
+    + size_x : int
+    + size_y : int
+    + text : str
+    + text_color : tuple[int, int, int]
+    + btn_color : tuple[int, int, int]
+    + draw(surface: pygame.Surface) : void
+    + clicked() : bool
+    + hovered() : bool
+}
+
+class HiScoreHandler {
+    + file_name : str
+    + load() : list[HiScore]
+    + save(hi_scores : list[HiScore]) : void
+}
+
+dataclass Difficulty {
+    + name : str
+    + enemies : list[Enemy]
+    + hi_score : int
+}
+
+dataclass HiScore {
+    + difficulty_name : str
+    + score : int
 }
 
 pygame.sprite.Sprite <|-- GameElement
 GameElement <|-- Player
 GameElement <|-- Enemy
 GameElement <|-- Projectile 
-GameElement <|-- Powerup
 Enemy <|-- Charger
 Enemy <|-- Bouncer
 Enemy <|-- Shooter
 Enemy <|-- Exploder
-Game o-- Player : player
-Game o-- Enemy : enemies
+Game o-- Player
+Game o-- Button
+Game o-- Difficulty
+HiScoreHandler --o Game
+HiScoreHandler o- HiScore
 @enduml
 ```
