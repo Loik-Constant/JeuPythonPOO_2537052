@@ -33,9 +33,6 @@ class GameElement(Sprite):
 
         :param other : L'autre élément
         """
-        self.rect.center = (int(self.x), int(self.y))
-        other.rect.center = (int(other.x), int(other.y))
-
         return self.rect.colliderect(other.rect)
 
     def restrict_to_screen(self, restrict_x : bool, restrict_y : bool) -> None:

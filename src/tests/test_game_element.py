@@ -83,4 +83,7 @@ def test_is_touching(game_element, other_game_element):
     other_game_element.x = 100
     other_game_element.y = 50
 
+    game_element.rect.center = (game_element.x, game_element.y)
+    other_game_element.rect.center = (other_game_element.x, other_game_element.y)
+
     assert not game_element.is_touching(other_game_element)
