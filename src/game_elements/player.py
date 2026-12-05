@@ -29,7 +29,7 @@ class Player(GameElement):
         self.power_ups = []
 
         self.invincibility_duration = invincibility_duration
-        self.invincibility_timer = invincibility_duration
+        self.invincibility_timer = 0
 
 
     def update(self) -> None:
@@ -53,8 +53,8 @@ class Player(GameElement):
         self.restrict_to_screen(True, True)
         self.rect.center = (int(self.x), int(self.y))
 
-        if self.invincibility_timer < self.invincibility_duration:
-            self.invincibility_timer += 1
+        if self.invincibility_timer > 0:
+            self.invincibility_timer -= 1
             self.image.set_alpha(75)
         else:
             self.image.set_alpha(255)
@@ -66,22 +66,19 @@ class Player(GameElement):
         projectiles = []
         if self.counter % self.fire_interval == 0:
             projectiles.append(Projectile(
-                x = self.x,
-                y = self.y,
+                x=self.x,
+                y=self.y,
                 speed=30,
-                angle = 0
+                angle=0,
+                limits=self.limits
             ))
         return projectiles
 
     def take_damage(self) -> None:
         """Réduit les points de vies du joueur s'il n'est pas invincible"""
-        if self.invincibility_timer == self.invincibility_duration:
+        if self.invincibility_timer <= 0:
             self.health -= 1
-            self.invincibility_timer = 0
-
-    def heal(self) -> None:
-        """Augmente les points de vies du joueur"""
-        self.health += 1
+            self.invincibility_timer = self.invincibility_duration
 
     def is_dead(self) -> bool:
         """Retourne si le joueur est mort ou non"""
