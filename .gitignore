@@ -1,0 +1,6 @@
+# Paramètres de l'éditeur PyCharm
+.idea/
+# L'environnement virtuel
+.venv/
+# La cache Python
+__pycache__
