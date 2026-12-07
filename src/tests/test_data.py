@@ -34,7 +34,7 @@ def test_load_hi_scores(hi_scores):
 
     assert hi_score_handler.load() == hi_scores, f"Données chargées identiques"
 
-def test_load_empty_hi_scores(hi_scores):
+def test_load_empty_hi_scores():
     hi_score_handler = HiScoreHandler("test.json")
     hi_score_handler.save([])
 
